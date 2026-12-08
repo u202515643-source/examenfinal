@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espacios Deportivos y Áreas Verdes Comunitarias</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       PANTALLA DE INICIO: 3 BOTONES DE PERFIL
+       ========================================================= -->
+  <section id="pantalla-inicio" class="pantalla-inicio">
+    <div class="inicio-card">
+      <span class="badge-inicio">🌿 Plataforma Comunitaria Accesible</span>
+      <h1>Bienvenido a Espacios Deportivos y Verdes</h1>
+      <p>Selecciona tu perfil para mostrarte los espacios, horarios y actividades ideales para ti:</p>
+
+      <div class="grid-perfiles">
+        <button type="button" class="btn-perfil" data-perfil="adulto">
+          <span class="icono-perfil">🧓</span>
+          <strong>Adulto Mayor</strong>
+          <small>Espacios seguros, actividades verdes, búsqueda por voz y letra adaptable</small>
+        </button>
+
+        <button type="button" class="btn-perfil" data-perfil="trabajador">
+          <span class="icono-perfil">💼</span>
+          <strong>Persona Natural o Trabajador</strong>
+          <small>Canchas según ubicación, tiempos de traslado y reserva rápida con DNI</small>
+        </button>
+
+        <button type="button" class="btn-perfil" data-perfil="familia">
+          <span class="icono-perfil">👨‍👩‍👧‍👦</span>
+          <strong>Grupos o Familias</strong>
+          <small>Áreas recreativas, normas de convivencia y reserva por cantidad de personas</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTENEDOR PRINCIPAL DE LA APLICACIÓN
+       ========================================================= -->
+  <div id="app-contenedor" class="app-contenedor" hidden>
+
+    <!-- Encabezado Superior -->
+    <header class="site-header">
+      <div>
+        <h1 id="titulo-vista">🌿 Espacios Comunitarios</h1>
+        <p id="subtitulo-vista">Selecciona tu espacio ideal</p>
+      </div>
+      <button type="button" class="btn-secundario btn-salir-global">
+        🚪 Salir al inicio
+      </button>
+    </header>
+
+    <!-- =========================================================
+         VISTA 1: ADULTO MAYOR
+         ========================================================= -->
+    <div id="vista-adulto" class="layout-principal" hidden>
+      <main class="contenido-principal">
+
+        <!-- Buscador por texto o voz -->
+        <section class="panel-verde-claro">
+          <h2>🔍 Búsqueda por texto o voz</h2>
+          <div class="buscador-controles">
+            <label for="input-busqueda-adulto" class="visually-hidden">Buscar espacio o actividad</label>
+            <input type="search" id="input-busqueda-adulto" placeholder="Ej. Losa, Parque, Ciclovía, Biohuerto...">
+            <button type="button" id="btn-voz" class="btn-secundario">🎤 Hablar</button>
+          </div>
+          <p id="estado-voz" class="texto-ayuda" role="status" aria-live="polite">
+            Escribe el nombre del lugar o presiona "Hablar" para buscar con tu voz.
+          </p>
+        </section>
+
+        <!-- Espacios Deportivos (Imágenes 1, 2 y 3) -->
+        <section>
+          <h2>Espacios Deportivos Disponibles</h2>
+          <div class="grid-tarjetas">
+
+            <!-- Imagen 1: Losa -->
+            <article class="tarjeta-espacio item-filtrable" data-nombre="losa deportiva multiusos gimnasia">
+              <img src="./assets/img1-losa.jpg" alt="Losa deportiva comunitaria plana y segura"
+                   onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <span class="etiqueta">Imagen 1 · Losa Deportiva</span>
+                <h3>Losa Deportiva Los Jardines</h3>
+                <p>Superficie antideslizante ideal para gimnasia suave, estiramientos y caminatas guiadas.</p>
+                <div class="grupo-botones">
+                  <button type="button" class="btn-secundario btn-info-lugar"
+                          data-titulo="Losa Deportiva Los Jardines"
+                          data-ubi="Av. Los Jardines 450, Sector Norte (frente al Centro de Salud)"
+                          data-horario="Lunes a Domingo · 7:00 AM a 6:00 PM"
+                          data-servicios="Rampas de acceso, bancas con sombra, baños adaptados y tópico cercano.">
+                    ℹ️ Más información
+                  </button>
+                  <button type="button" class="btn-primario btn-elegir-adulto" data-espacio="Losa Deportiva Los Jardines">
+                    Reservar
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Imagen 2: Parque -->
+            <article class="tarjeta-espacio item-filtrable" data-nombre="parque ecologico caminata tai chi">
+              <img src="./assets/img2-parque.jpg" alt="Parque ecológico con senderos planos y árboles"
+                   onerror="this.src='https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <span class="etiqueta">Imagen 2 · Parque</span>
+                <h3>Parque Ecológico El Olivar</h3>
+                <p>Senderos planos rodeados de árboles con bancas de descanso cada 40 metros.</p>
+                <div class="grupo-botones">
+                  <button type="button" class="btn-secundario btn-info-lugar"
+                          data-titulo="Parque Ecológico El Olivar"
+                          data-ubi="Calle Las Acacias Cdra. 3, Zona Residencial Sur"
+                          data-horario="Todos los días · 6:30 AM a 7:00 PM"
+                          data-servicios="Sendero sin desniveles, bebederos de agua, vigilancia permanente y zona de Tai Chi.">
+                    ℹ️ Más información
+                  </button>
+                  <button type="button" class="btn-primario btn-elegir-adulto" data-espacio="Parque Ecológico El Olivar">
+                    Reservar
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Imagen 3: Ciclovía -->
+            <article class="tarjeta-espacio item-filtrable" data-nombre="ciclovia segura paseo bicicleta">
+              <img src="./assets/img3-ciclovia.jpg" alt="Ciclovía recreativa señalizada junto a áreas verdes"
+                   onerror="this.src='https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <span class="etiqueta">Imagen 3 · Ciclovía</span>
+                <h3>Ciclovía Verde Alameda</h3>
+                <p>Ruta exclusiva sin pendiente ni autos, ideal para paseo tranquilo en bicicleta o triciclo.</p>
+                <div class="grupo-botones">
+                  <button type="button" class="btn-secundario btn-info-lugar"
+                          data-titulo="Ciclovía Verde Alameda"
+                          data-ubi="Malecón Verde tramo Av. Central hasta Parque El Olivar (2.5 km)"
+                          data-horario="Martes a Domingo · 7:00 AM a 5:30 PM"
+                          data-servicios="Carril segregado, puntos de descanso con techo y préstamo gratuito de cascos.">
+                    ℹ️ Más información
+                  </button>
+                  <button type="button" class="btn-primario btn-elegir-adulto" data-espacio="Ciclovía Verde Alameda">
+                    Reservar
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Cuadro de Más Información (se abre al pulsar "Más información") -->
+        <section id="detalle-lugar-adulto" class="panel-detalle" hidden>
+          <h3 id="detalle-titulo">Información del lugar</h3>
+          <p><strong>📍 Ubicación:</strong> <span id="detalle-ubi"></span></p>
+          <p><strong>🕒 Horario de atención:</strong> <span id="detalle-horario"></span></p>
+          <p><strong>♿ Facilidades:</strong> <span id="detalle-servicios"></span></p>
+          <div class="grupo-botones" style="margin-top: 1rem;">
+            <button type="button" id="btn-reservar-desde-detalle" class="btn-primario">
+              Reservar este lugar ahora
+            </button>
+            <button type="button" id="btn-cerrar-detalle" class="btn-secundario">
+              Cerrar información
+            </button>
+          </div>
+        </section>
+
+        <!-- Actividades Verdes Comunitarias -->
+        <section class="panel-borde-oscuro">
+          <h2>🌱 Actividades Verdes Comunitarias</h2>
+          <div class="grid-actividades">
+            <div class="actividad-item item-filtrable" data-nombre="biohuerto comunitario plantas">
+              <h3>🪴 Biohuerto Comunitario</h3>
+              <p><strong>Martes y Jueves · 9:00 AM</strong> — Cultivo de hierbas aromáticas en mesas elevadas (sin agacharse).</p>
+            </div>
+            <div class="actividad-item item-filtrable" data-nombre="tai chi respiracion parque">
+              <h3>🧘 Tai Chi y Respiración al Aire Libre</h3>
+              <p><strong>Lunes y Viernes · 9:30 AM</strong> — Ejercicios suaves de equilibrio bajo la sombra de los árboles.</p>
+            </div>
+            <div class="actividad-item item-filtrable" data-nombre="caminata botanica aves">
+              <h3>🚶 Caminata Botánica Guiada</h3>
+              <p><strong>Miércoles · 8:30 AM</strong> — Recorrido pausado reconociendo flora local.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección Disponibilidad (se muestra al elegirla en la barra lateral) -->
+        <section id="seccion-disponibilidad-adulto" class="panel-verde-claro" hidden>
+          <h2>📋 Disponibilidad de Todos los Espacios</h2>
+          <p>Elige directamente según la imagen del espacio que prefieras:</p>
+          <div class="grid-tarjetas" style="margin-top: 1rem;">
+            <div class="tarjeta-mini">
+              <img src="./assets/img1-losa.jpg" alt="Losa Deportiva"
+                   onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80'">
+              <h4>Losa Deportiva Los Jardines</h4>
+              <p>✅ 8 cupos libres hoy</p>
+              <button type="button" class="btn-primario btn-elegir-adulto" data-espacio="Losa Deportiva Los Jardines">Reservar</button>
+            </div>
+            <div class="tarjeta-mini">
+              <img src="./assets/img2-parque.jpg" alt="Parque Ecológico"
+                   onerror="this.src='https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80'">
+              <h4>Parque Ecológico El Olivar</h4>
+              <p>✅ 15 cupos libres hoy</p>
+              <button type="button" class="btn-primario btn-elegir-adulto" data-espacio="Parque Ecológico El Olivar">Reservar</button>
+            </div>
+            <div class="tarjeta-mini">
+              <img src="./assets/img3-ciclovia.jpg" alt="Ciclovía Verde"
+                   onerror="this.src='https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80'">
+              <h4>Ciclovía Verde Alameda</h4>
+              <p>✅ 10 cupos libres hoy</p>
+              <button type="button" class="btn-primario btn-elegir-adulto" data-espacio="Ciclovía Verde Alameda">Reservar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel informativo de Otras Opciones (solo lectura, aquí NO se reserva) -->
+        <section id="seccion-otras-opciones-adulto" class="panel-borde-oscuro" hidden>
+          <h2>ℹ️ Información de Otras Opciones Comunitarias</h2>
+          <p><em>Nota: Esta sección es exclusivamente informativa (no habilitada para reservas).</em></p>
+          <ul class="lista-info">
+            <li><strong>🏥 Punto de Enfermería Preventiva:</strong> Toma gratuita de presión arterial de lunes a viernes de 8:00 AM a 12:00 PM.</li>
+            <li><strong>💧 Estaciones de Hidratación:</strong> Bebederos gratuitos ubicados en el ingreso principal de cada parque.</li>
+            <li><strong>📞 Línea de Orientación Vecinal:</strong> Central telefónica (01) 555-0199 para consultas de horarios.</li>
+          </ul>
+        </section>
+
+      </main>
+
+      <!-- BARRA LATERAL ADULTO MAYOR -->
+      <aside class="barra-lateral">
+        <!-- Formulario Reservar Espacio (solo pide nombre) -->
+        <section id="panel-reserva-adulto" class="panel-lateral">
+          <h2>📅 Reservar Espacio</h2>
+          <form id="form-adulto">
+            <div class="campo-grupo">
+              <label for="adulto-espacio">Espacio elegido:</label>
+              <select id="adulto-espacio" required>
+                <option value="">-- Selecciona un espacio --</option>
+                <option value="Losa Deportiva Los Jardines">Losa Deportiva Los Jardines</option>
+                <option value="Parque Ecológico El Olivar">Parque Ecológico El Olivar</option>
+                <option value="Ciclovía Verde Alameda">Ciclovía Verde Alameda</option>
+              </select>
+            </div>
+            <div class="campo-grupo">
+              <label for="adulto-nombre">Tu nombre completo:</label>
+              <input type="text" id="adulto-nombre" placeholder="Escribe tu nombre aquí" required>
+            </div>
+            <button type="submit" class="btn-primario btn-ancho">Confirmar Reserva</button>
+          </form>
+          <div id="exito-adulto" class="alerta-exito" role="status" hidden></div>
+        </section>
+
+        <!-- Opciones de navegación de Barra Lateral Adulto Mayor -->
+        <section class="panel-lateral">
+          <h2>📌 Navegación Rápida</h2>
+          <div class="opciones-lista">
+            <button type="button" id="btn-ver-disponibilidad" class="btn-secundario btn-ancho">
+              📋 Disponibilidad (Ver todos)
+            </button>
+            <button type="button" id="btn-ver-otras-opciones" class="btn-secundario btn-ancho">
+              ℹ️ Otras opciones (Solo info)
+            </button>
+            <button type="button" id="btn-letra-adulto" class="btn-secundario btn-ancho">
+              🔍 Aumentar tamaño de letra
+            </button>
+            <button type="button" class="btn-primario btn-ancho btn-salir-global">
+              🚪 Salir
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- =========================================================
+         VISTA 2: PERSONA NATURAL O TRABAJADOR
+         ========================================================= -->
+    <div id="vista-trabajador" class="layout-principal" hidden>
+      <main class="contenido-principal">
+
+        <section class="panel-verde-claro">
+          <h2>📍 Opciones Disponibles Según Tu Ubicación</h2>
+          <p>Espacios deportivos cercanos ordenados por tiempo de traslado desde tu ubicación actual:</p>
+
+          <div class="grid-tarjetas" style="margin-top: 1rem;">
+
+            <!-- Fútbol (10 min) -->
+            <article class="tarjeta-espacio">
+              <img src="./assets/img4-futbol.jpg" alt="Cancha de fútbol con césped sintético"
+                   onerror="this.src='https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <div class="fila-tiempo">
+                  <span class="etiqueta">Cancha 1</span>
+                  <span class="badge-tiempo">⏱️ Traslado: 10 min</span>
+                </div>
+                <h3>Fútbol 7 · Complejo Central</h3>
+                <p>Cancha iluminada con césped sintético y camerinos disponibles.</p>
+                <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Fútbol 7 · Complejo Central (10 min)">
+                  Reservar Fútbol
+                </button>
+              </div>
+            </article>
+
+            <!-- Vóley (8 min) -->
+            <article class="tarjeta-espacio">
+              <img src="./assets/img5-voley.jpg" alt="Cancha de vóley techada"
+                   onerror="this.src='https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <div class="fila-tiempo">
+                  <span class="etiqueta">Cancha 2</span>
+                  <span class="badge-tiempo">⏱️ Traslado: 8 min</span>
+                </div>
+                <h3>Vóley · Polideportivo Norte</h3>
+                <p>Cancha reglamentaria con malla profesional y piso amortiguado.</p>
+                <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Vóley · Polideportivo Norte (8 min)">
+                  Reservar Vóley
+                </button>
+              </div>
+            </article>
+
+            <!-- Tenis (5 min) -->
+            <article class="tarjeta-espacio">
+              <img src="./assets/img6-tenis.jpg" alt="Cancha de tenis al aire libre"
+                   onerror="this.src='https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <div class="fila-tiempo">
+                  <span class="etiqueta">Cancha 3</span>
+                  <span class="badge-tiempo">⏱️ Traslado: 5 min</span>
+                </div>
+                <h3>Tenis · Club Mirador</h3>
+                <p>Cancha rápida con iluminación nocturna a pocos minutos de tu oficina.</p>
+                <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Tenis · Club Mirador (5 min)">
+                  Reservar Tenis
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Formulario Reserva Trabajador (Nombre y DNI) -->
+        <section id="caja-reserva-trabajador" class="panel-borde-oscuro" hidden>
+          <h2>📝 Completar Reserva Deportiva</h2>
+          <p><strong>Espacio seleccionado:</strong> <span id="trabajador-espacio-elegido"></span></p>
+          <form id="form-trabajador" style="margin-top: 1rem;">
+            <div class="campo-grupo">
+              <label for="trabajador-nombre">Nombre completo:</label>
+              <input type="text" id="trabajador-nombre" placeholder="Ej. Carlos Ramírez" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="trabajador-dni">Número de DNI (8 dígitos):</label>
+              <input type="text" id="trabajador-dni" maxlength="8" pattern="[0-9]{8}" placeholder="Ej. 45879612" required>
+            </div>
+            <button type="submit" class="btn-primario">Confirmar Reserva</button>
+          </form>
+          <div id="exito-trabajador" class="alerta-exito" role="status" hidden></div>
+        </section>
+
+        <!-- Sección: Más Áreas Sociales (Parques y Actividades) -->
+        <section id="seccion-areas-sociales" class="panel-verde-claro" hidden>
+          <h2>🌳 Más Áreas Sociales: Parques y Actividades</h2>
+          <div class="grid-actividades">
+            <div class="actividad-item">
+              <h3>Parque Metropolitano Zona Sur</h3>
+              <p>Circuito de running de 3 km, zona de calistenia al aire libre y mesas de ajedrez.</p>
+            </div>
+            <div class="actividad-item">
+              <h3>Torneos Relámpago After-Office</h3>
+              <p>Todos los viernes desde las 6:30 PM en las losas multiusos del distrito.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección: Otras Ubicaciones y Áreas Verdes (Minutos más altos) -->
+        <section id="seccion-otras-ubicaciones" class="panel-borde-oscuro" hidden>
+          <h2>🗺️ Otras Ubicaciones y Áreas Verdes (Mayor distancia)</h2>
+          <div class="grid-actividades">
+            <div class="actividad-item">
+              <div class="fila-tiempo">
+                <h3>Complejo Ecológico Valle Verde</h3>
+                <span class="badge-tiempo">⏱️ Traslado: 25 min</span>
+              </div>
+              <p>Canchas de fútbol 11, circuitos de ciclismo de montaña y zonas de descanso.</p>
+              <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Complejo Ecológico Valle Verde (25 min)">
+                Reservar aquí
+              </button>
+            </div>
+            <div class="actividad-item">
+              <div class="fila-tiempo">
+                <h3>Bosque Deportivo Las Lomas</h3>
+                <span class="badge-tiempo">⏱️ Traslado: 35 min</span>
+              </div>
+              <p>Canchas de tenis de arcilla, senderos ecológicos y mirador natural.</p>
+              <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Bosque Deportivo Las Lomas (35 min)">
+                Reservar aquí
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- BARRA LATERAL TRABAJADOR (Arriba: Salir | Abajo: Más áreas sociales y Otras ubicaciones) -->
+      <aside class="barra-lateral">
+        <section class="panel-lateral">
+          <button type="button" class="btn-primario btn-ancho btn-salir-global">
+            🚪 Salir
+          </button>
+        </section>
+
+        <section class="panel-lateral">
+          <h2>🧭 Explorar Más</h2>
+          <div class="opciones-lista">
+            <button type="button" id="btn-mas-areas-sociales" class="btn-secundario btn-ancho">
+              🌳 Más áreas sociales (Parques y actividades)
+            </button>
+            <button type="button" id="btn-otras-ubicaciones" class="btn-secundario btn-ancho">
+              🗺️ Otras ubicaciones y áreas verdes
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- =========================================================
+         VISTA 3: GRUPOS O FAMILIAS
+         ========================================================= -->
+    <div id="vista-familia" class="layout-principal" hidden>
+      <main class="contenido-principal">
+
+        <section class="panel-verde-claro">
+          <h2>👨‍👩‍👧‍👦 Espacios Para Ti: Familias y Grupos</h2>
+          <div class="tarjeta-espacio" style="margin-top: 1rem;">
+            <img src="./assets/img7-familia.jpg" alt="Área verde amplia para familias y grupos"
+                 onerror="this.src='https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80'">
+            <div class="tarjeta-cuerpo">
+              <h3>Zona Recreativa Familiar Los Pinos</h3>
+              <p>Amplias áreas verdes, juegos recreativos y circuitos seguros para compartir en grupo.</p>
+
+              <!-- Restricciones obligatorias -->
+              <div class="caja-restricciones">
+                <h3>⚠️ Restricciones del Espacio:</h3>
+                <ul>
+                  <li>👥 <strong>Aforo:</strong> Máximo 10 personas por grupo.</li>
+                  <li>🎂 <strong>Edad:</strong> Ingreso permitido únicamente a mayores de 10 años.</li>
+                  <li>🚫 <strong>Alimentación:</strong> Prohibido el ingreso con comida o bebidas azucaradas.</li>
+                </ul>
+              </div>
+
+              <button type="button" id="btn-elegir-lugar-familia" class="btn-primario">
+                Elige tu lugar adecuado
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Formulario de Reserva Familiar (se despliega al pulsar "Elige tu lugar adecuado") -->
+        <section id="form-contenedor-familia" class="panel-borde-oscuro" hidden>
+          <h2>📅 Reserva para Grupo o Familia</h2>
+          <form id="form-familia">
+            <div class="campo-grupo">
+              <label for="familia-lugar">1. Selecciona el área adecuada:</label>
+              <select id="familia-lugar" required>
+                <option value="Pérgola Verde Norte (Zona Pinos)">Pérgola Verde Norte (Zona Pinos)</option>
+                <option value="Explanada Juegos Grupales Sur">Explanada Juegos Grupales Sur</option>
+                <option value="Mirador Ecológico Familiar">Mirador Ecológico Familiar</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="familia-cantidad">2. Cantidad de personas (Máximo 10):</label>
+              <input type="number" id="familia-cantidad" min="1" max="10" value="4" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="familia-fecha">3. Fecha de visita:</label>
+              <input type="date" id="familia-fecha" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label class="radio-opcion">
+                <input type="checkbox" id="familia-acepta" required>
+                Acepto las restricciones (máx. 10 personas, mayores de 10 años y sin comida).
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primario">Reservar</button>
+          </form>
+          <div id="exito-familia" class="alerta-exito" role="status" hidden></div>
+        </section>
+
+      </main>
+
+      <!-- Barra Lateral Familia -->
+      <aside class="barra-lateral">
+        <section class="panel-lateral">
+          <h2>📋 Resumen de Normas</h2>
+          <p>• Máx. 10 integrantes</p>
+          <p>• Mayores de 10 años</p>
+          <p>• Prohibido comida</p>
+          <button type="button" class="btn-primario btn-ancho btn-salir-global" style="margin-top: 1rem;">
+            🚪 Salir
+          </button>
+        </section>
+      </aside>
+    </div>
+
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
