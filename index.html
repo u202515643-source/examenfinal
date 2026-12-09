@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Espacios Deportivos y Áreas Verdes Comunitarias</title>
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
 
-  <!-- =========================================================
-       PANTALLA DE INICIO: 3 BOTONES DE PERFIL
-       ========================================================= -->
+  <!-- PANTALLA DE INICIO: 3 BOTONES DE PERFIL -->
   <section id="pantalla-inicio" class="pantalla-inicio">
     <div class="inicio-card">
       <span class="badge-inicio">🌿 Plataforma Comunitaria Accesible</span>
@@ -18,19 +19,19 @@
       <p>Selecciona tu perfil para mostrarte los espacios, horarios y actividades ideales para ti:</p>
 
       <div class="grid-perfiles">
-        <button type="button" class="btn-perfil" data-perfil="adulto">
+        <button type="button" class="btn-perfil" onclick="abrirPerfil('adulto')">
           <span class="icono-perfil">🧓</span>
           <strong>Adulto Mayor</strong>
           <small>Espacios seguros, actividades verdes, búsqueda por voz y letra adaptable</small>
         </button>
 
-        <button type="button" class="btn-perfil" data-perfil="trabajador">
+        <button type="button" class="btn-perfil" onclick="abrirPerfil('trabajador')">
           <span class="icono-perfil">💼</span>
           <strong>Persona Natural o Trabajador</strong>
           <small>Canchas según ubicación, tiempos de traslado y reserva rápida con DNI</small>
         </button>
 
-        <button type="button" class="btn-perfil" data-perfil="familia">
+        <button type="button" class="btn-perfil" onclick="abrirPerfil('familia')">
           <span class="icono-perfil">👨‍👩‍👧‍👦</span>
           <strong>Grupos o Familias</strong>
           <small>Áreas recreativas, normas de convivencia y reserva por cantidad de personas</small>
@@ -39,29 +40,23 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       CONTENEDOR PRINCIPAL DE LA APLICACIÓN
-       ========================================================= -->
+  <!-- CONTENEDOR PRINCIPAL -->
   <div id="app-contenedor" class="app-contenedor" hidden>
 
-    <!-- Encabezado Superior -->
     <header class="site-header">
       <div>
         <h1 id="titulo-vista">🌿 Espacios Comunitarios</h1>
         <p id="subtitulo-vista">Selecciona tu espacio ideal</p>
       </div>
-      <button type="button" class="btn-secundario btn-salir-global">
+      <button type="button" class="btn-secundario" onclick="volverInicio()">
         🚪 Salir al inicio
       </button>
     </header>
 
-    <!-- =========================================================
-         VISTA 1: ADULTO MAYOR
-         ========================================================= -->
+    <!-- VISTA 1: ADULTO MAYOR -->
     <div id="vista-adulto" class="layout-principal" hidden>
       <main class="contenido-principal">
 
-        <!-- Buscador por texto o voz -->
         <section class="panel-verde-claro">
           <h2>🔍 Búsqueda por texto o voz</h2>
           <div class="buscador-controles">
@@ -74,7 +69,6 @@
           </p>
         </section>
 
-        <!-- Espacios Deportivos (Imágenes 1, 2 y 3) -->
         <section>
           <h2>Espacios Deportivos Disponibles</h2>
           <div class="grid-tarjetas">
@@ -158,12 +152,8 @@
           <p><strong>🕒 Horario de atención:</strong> <span id="detalle-horario"></span></p>
           <p><strong>♿ Facilidades:</strong> <span id="detalle-servicios"></span></p>
           <div class="grupo-botones" style="margin-top: 1rem;">
-            <button type="button" id="btn-reservar-desde-detalle" class="btn-primario">
-              Reservar este lugar ahora
-            </button>
-            <button type="button" id="btn-cerrar-detalle" class="btn-secundario">
-              Cerrar información
-            </button>
+            <button type="button" id="btn-reservar-desde-detalle" class="btn-primario">Reservar este lugar ahora</button>
+            <button type="button" id="btn-cerrar-detalle" class="btn-secundario">Cerrar información</button>
           </div>
         </section>
 
@@ -254,13 +244,449 @@
         <section class="panel-lateral">
           <h2>📌 Navegación Rápida</h2>
           <div class="opciones-lista">
-            <button type="button" id="btn-ver-disponibilidad" class="btn-secundario btn-ancho">
-              📋 Disponibilidad (Ver todos)
-            </button>
-            <button type="button" id="btn-ver-otras-opciones" class="btn-secundario btn-ancho">
-              ℹ️ Otras opciones (Solo info)
-            </button>
-            <button type="button" id="btn-letra-adulto" class="btn-secundario btn-ancho">
-              🔍 Aumentar tamaño de letra
-            </button>
-            <button type="button" class="btn-primario btn-ancho btn-salir-global">
+            <button type="button" id="btn-ver-disponibilidad" class="btn-secundario btn-ancho">📋 Disponibilidad (Ver todos)</button>
+            <button type="button" id="btn-ver-otras-opciones" class="btn-secundario btn-ancho">ℹ️ Otras opciones (Solo info)</button>
+            <button type="button" id="btn-letra-adulto" class="btn-secundario btn-ancho">🔍 Aumentar tamaño de letra</button>
+            <button type="button" class="btn-primario btn-ancho" onclick="volverInicio()">🚪 Salir</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- VISTA 2: PERSONA NATURAL O TRABAJADOR -->
+    <div id="vista-trabajador" class="layout-principal" hidden>
+      <main class="contenido-principal">
+
+        <section class="panel-verde-claro">
+          <h2>📍 Opciones Disponibles Según Tu Ubicación</h2>
+          <p>Espacios deportivos cercanos ordenados por tiempo de traslado desde tu ubicación actual:</p>
+
+          <div class="grid-tarjetas" style="margin-top: 1rem;">
+
+            <!-- Fútbol (10 min) -->
+            <article class="tarjeta-espacio">
+              <img src="./img4-futbol.jpg" alt="Cancha de fútbol con césped sintético"
+                   onerror="this.src='https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <div class="fila-tiempo">
+                  <span class="etiqueta">Cancha 1</span>
+                  <span class="badge-tiempo">⏱️ Traslado: 10 min</span>
+                </div>
+                <h3>Fútbol 7 · Complejo Central</h3>
+                <p>Cancha iluminada con césped sintético y camerinos disponibles.</p>
+                <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Fútbol 7 · Complejo Central (10 min)">
+                  Reservar Fútbol
+                </button>
+              </div>
+            </article>
+
+            <!-- Vóley (8 min) -->
+            <article class="tarjeta-espacio">
+              <img src="./img5-voley.jpg" alt="Cancha de vóley techada"
+                   onerror="this.src='https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <div class="fila-tiempo">
+                  <span class="etiqueta">Cancha 2</span>
+                  <span class="badge-tiempo">⏱️ Traslado: 8 min</span>
+                </div>
+                <h3>Vóley · Polideportivo Norte</h3>
+                <p>Cancha reglamentaria con malla profesional y piso amortiguado.</p>
+                <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Vóley · Polideportivo Norte (8 min)">
+                  Reservar Vóley
+                </button>
+              </div>
+            </article>
+
+            <!-- Tenis (5 min) -->
+            <article class="tarjeta-espacio">
+              <img src="./img6-tenis.jpg" alt="Cancha de tenis al aire libre"
+                   onerror="this.src='https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80'">
+              <div class="tarjeta-cuerpo">
+                <div class="fila-tiempo">
+                  <span class="etiqueta">Cancha 3</span>
+                  <span class="badge-tiempo">⏱️ Traslado: 5 min</span>
+                </div>
+                <h3>Tenis · Club Mirador</h3>
+                <p>Cancha rápida con iluminación nocturna a pocos minutos de tu oficina.</p>
+                <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Tenis · Club Mirador (5 min)">
+                  Reservar Tenis
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Formulario Reserva Trabajador -->
+        <section id="caja-reserva-trabajador" class="panel-borde-oscuro" hidden>
+          <h2>📝 Completar Reserva Deportiva</h2>
+          <p><strong>Espacio seleccionado:</strong> <span id="trabajador-espacio-elegido"></span></p>
+          <form id="form-trabajador" style="margin-top: 1rem;">
+            <div class="campo-grupo">
+              <label for="trabajador-nombre">Nombre completo:</label>
+              <input type="text" id="trabajador-nombre" placeholder="Ej. Carlos Ramírez" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="trabajador-dni">Número de DNI (8 dígitos):</label>
+              <input type="text" id="trabajador-dni" maxlength="8" pattern="[0-9]{8}" placeholder="Ej. 45879612" required>
+            </div>
+            <button type="submit" class="btn-primario">Confirmar Reserva</button>
+          </form>
+          <div id="exito-trabajador" class="alerta-exito" role="status" hidden></div>
+        </section>
+
+        <!-- Más Áreas Sociales -->
+        <section id="seccion-areas-sociales" class="panel-verde-claro" hidden>
+          <h2>🌳 Más Áreas Sociales: Parques y Actividades</h2>
+          <div class="grid-actividades">
+            <div class="actividad-item">
+              <h3>Parque Metropolitano Zona Sur</h3>
+              <p>Circuito de running de 3 km, zona de calistenia al aire libre y mesas de ajedrez.</p>
+            </div>
+            <div class="actividad-item">
+              <h3>Torneos Relámpago After-Office</h3>
+              <p>Todos los viernes desde las 6:30 PM en las losas multiusos del distrito.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Otras Ubicaciones -->
+        <section id="seccion-otras-ubicaciones" class="panel-borde-oscuro" hidden>
+          <h2>🗺️ Otras Ubicaciones y Áreas Verdes (Mayor distancia)</h2>
+          <div class="grid-actividades">
+            <div class="actividad-item">
+              <div class="fila-tiempo">
+                <h3>Complejo Ecológico Valle Verde</h3>
+                <span class="badge-tiempo">⏱️ Traslado: 25 min</span>
+              </div>
+              <p>Canchas de fútbol 11, circuitos de ciclismo de montaña y zonas de descanso.</p>
+              <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Complejo Ecológico Valle Verde (25 min)">
+                Reservar aquí
+              </button>
+            </div>
+            <div class="actividad-item">
+              <div class="fila-tiempo">
+                <h3>Bosque Deportivo Las Lomas</h3>
+                <span class="badge-tiempo">⏱️ Traslado: 35 min</span>
+              </div>
+              <p>Canchas de tenis de arcilla, senderos ecológicos y mirador natural.</p>
+              <button type="button" class="btn-primario btn-reservar-trabajador" data-espacio="Bosque Deportivo Las Lomas (35 min)">
+                Reservar aquí
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Barra Lateral Trabajador -->
+      <aside class="barra-lateral">
+        <section class="panel-lateral">
+          <button type="button" class="btn-primario btn-ancho" onclick="volverInicio()">🚪 Salir</button>
+        </section>
+
+        <section class="panel-lateral">
+          <h2>🧭 Explorar Más</h2>
+          <div class="opciones-lista">
+            <button type="button" id="btn-mas-areas-sociales" class="btn-secundario btn-ancho">🌳 Más áreas sociales (Parques y actividades)</button>
+            <button type="button" id="btn-otras-ubicaciones" class="btn-secundario btn-ancho">🗺️ Otras ubicaciones y áreas verdes</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- VISTA 3: GRUPOS O FAMILIAS -->
+    <div id="vista-familia" class="layout-principal" hidden>
+      <main class="contenido-principal">
+
+        <section class="panel-verde-claro">
+          <h2>👨‍👩‍👧‍👦 Espacios Para Ti: Familias y Grupos</h2>
+          <div class="tarjeta-espacio" style="margin-top: 1rem;">
+            <img src="./img7-familia.jpg" alt="Área verde amplia para familias y grupos"
+                 onerror="this.src='https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80'">
+            <div class="tarjeta-cuerpo">
+              <h3>Zona Recreativa Familiar Los Pinos</h3>
+              <p>Amplias áreas verdes, juegos recreativos y circuitos seguros para compartir en grupo.</p>
+
+              <div class="caja-restricciones">
+                <h3>⚠️ Restricciones del Espacio:</h3>
+                <ul>
+                  <li>👥 <strong>Aforo:</strong> Máximo 10 personas por grupo.</li>
+                  <li>🎂 <strong>Edad:</strong> Ingreso permitido únicamente a mayores de 10 años.</li>
+                  <li>🚫 <strong>Alimentación:</strong> Prohibido el ingreso con comida o bebidas azucaradas.</li>
+                </ul>
+              </div>
+
+              <button type="button" id="btn-elegir-lugar-familia" class="btn-primario">Elige tu lugar adecuado</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="form-contenedor-familia" class="panel-borde-oscuro" hidden>
+          <h2>📅 Reserva para Grupo o Familia</h2>
+          <form id="form-familia">
+            <div class="campo-grupo">
+              <label for="familia-lugar">1. Selecciona el área adecuada:</label>
+              <select id="familia-lugar" required>
+                <option value="Pérgola Verde Norte (Zona Pinos)">Pérgola Verde Norte (Zona Pinos)</option>
+                <option value="Explanada Juegos Grupales Sur">Explanada Juegos Grupales Sur</option>
+                <option value="Mirador Ecológico Familiar">Mirador Ecológico Familiar</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="familia-cantidad">2. Cantidad de personas (Máximo 10):</label>
+              <input type="number" id="familia-cantidad" min="1" max="10" value="4" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="familia-fecha">3. Fecha de visita:</label>
+              <input type="date" id="familia-fecha" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label class="radio-opcion">
+                <input type="checkbox" id="familia-acepta" required>
+                Acepto las restricciones (máx. 10 personas, mayores de 10 años y sin comida).
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primario">Reservar</button>
+          </form>
+          <div id="exito-familia" class="alerta-exito" role="status" hidden></div>
+        </section>
+
+      </main>
+
+      <aside class="barra-lateral">
+        <section class="panel-lateral">
+          <h2>📋 Resumen de Normas</h2>
+          <p>• Máx. 10 integrantes</p>
+          <p>• Mayores de 10 años</p>
+          <p>• Prohibido comida</p>
+          <button type="button" class="btn-primario btn-ancho" style="margin-top: 1rem;" onclick="volverInicio()">🚪 Salir</button>
+        </section>
+      </aside>
+    </div>
+
+  </div>
+
+  <script>
+    function abrirPerfil(perfil) {
+      document.getElementById("pantalla-inicio").hidden = true;
+      document.getElementById("app-contenedor").hidden = false;
+
+      document.getElementById("vista-adulto").hidden = true;
+      document.getElementById("vista-trabajador").hidden = true;
+      document.getElementById("vista-familia").hidden = true;
+
+      const tituloVista = document.getElementById("titulo-vista");
+      const subtituloVista = document.getElementById("subtitulo-vista");
+
+      if (perfil === "adulto") {
+        document.getElementById("vista-adulto").hidden = false;
+        tituloVista.textContent = "🧓 Portal Adulto Mayor";
+        subtituloVista.textContent = "Espacios deportivos seguros y actividades verdes comunitarias";
+      } else if (perfil === "trabajador") {
+        document.getElementById("vista-trabajador").hidden = false;
+        tituloVista.textContent = "💼 Portal Persona Natural o Trabajador";
+        subtituloVista.textContent = "Canchas disponibles según tu ubicación y tiempo de traslado";
+      } else if (perfil === "familia") {
+        document.getElementById("vista-familia").hidden = false;
+        tituloVista.textContent = "👨‍👩‍👧‍👦 Portal Grupos y Familias";
+        subtituloVista.textContent = "Áreas recreativas compartidas con normas claras";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function volverInicio() {
+      document.getElementById("app-contenedor").hidden = true;
+      document.getElementById("pantalla-inicio").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Adulto Mayor: Búsqueda por texto y voz
+      const inputBusquedaAdulto = document.getElementById("input-busqueda-adulto");
+      const btnVoz = document.getElementById("btn-voz");
+      const estadoVoz = document.getElementById("estado-voz");
+      const itemsFiltrables = document.querySelectorAll("#vista-adulto .item-filtrable");
+
+      function filtrarAdulto(texto) {
+        const q = texto.toLowerCase().trim();
+        let total = 0;
+        itemsFiltrables.forEach((item) => {
+          const contenido = item.textContent.toLowerCase() + " " + item.dataset.nombre;
+          const coincide = contenido.includes(q);
+          item.style.display = coincide ? "" : "none";
+          if (coincide) total++;
+        });
+        estadoVoz.textContent = q === ""
+          ? "Mostrando todos los espacios y actividades."
+          : `Se encontraron ${total} resultados para "${texto}".`;
+      }
+
+      inputBusquedaAdulto.addEventListener("input", (e) => filtrarAdulto(e.target.value));
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        const rec = new SpeechRecognition();
+        rec.lang = "es-PE";
+        btnVoz.addEventListener("click", () => {
+          rec.start();
+          btnVoz.textContent = "🎙️ Escuchando...";
+          estadoVoz.textContent = "Hable ahora (ej. Losa, Parque, Ciclovía)...";
+        });
+        rec.onresult = (ev) => {
+          const hablado = ev.results[0][0].transcript;
+          inputBusquedaAdulto.value = hablado;
+          filtrarAdulto(hablado);
+          btnVoz.textContent = "🎤 Hablar";
+        };
+        rec.onerror = () => {
+          btnVoz.textContent = "🎤 Hablar";
+          estadoVoz.textContent = "No se pudo capturar la voz. Intente nuevamente o escriba.";
+        };
+      } else {
+        btnVoz.disabled = true;
+        btnVoz.textContent = "🎤 Voz no soportada";
+      }
+
+      // Más información en Adulto Mayor
+      const detallePanel = document.getElementById("detalle-lugar-adulto");
+      let lugarDetalleActual = "";
+
+      document.querySelectorAll(".btn-info-lugar").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lugarDetalleActual = btn.dataset.titulo;
+          document.getElementById("detalle-titulo").textContent = btn.dataset.titulo;
+          document.getElementById("detalle-ubi").textContent = btn.dataset.ubi;
+          document.getElementById("detalle-horario").textContent = btn.dataset.horario;
+          document.getElementById("detalle-servicios").textContent = btn.dataset.servicios;
+          detallePanel.hidden = false;
+          detallePanel.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("btn-cerrar-detalle").addEventListener("click", () => {
+        detallePanel.hidden = true;
+      });
+
+      const selectAdultoEspacio = document.getElementById("adulto-espacio");
+      const inputAdultoNombre = document.getElementById("adulto-nombre");
+
+      document.getElementById("btn-reservar-desde-detalle").addEventListener("click", () => {
+        selectAdultoEspacio.value = lugarDetalleActual;
+        document.getElementById("panel-reserva-adulto").scrollIntoView({ behavior: "smooth" });
+        inputAdultoNombre.focus();
+      });
+
+      document.querySelectorAll(".btn-elegir-adulto").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectAdultoEspacio.value = btn.dataset.espacio;
+          document.getElementById("panel-reserva-adulto").scrollIntoView({ behavior: "smooth" });
+          inputAdultoNombre.focus();
+        });
+      });
+
+      const exitoAdulto = document.getElementById("exito-adulto");
+      document.getElementById("form-adulto").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const espacio = selectAdultoEspacio.value;
+        const nombre = inputAdultoNombre.value.trim();
+        if (!espacio || !nombre) return;
+        exitoAdulto.innerHTML = `✅ ¡Reserva Exitosa!<br>Participante: ${nombre}<br>Espacio: ${espacio}`;
+        exitoAdulto.hidden = false;
+        e.target.reset();
+      });
+
+      const secDisponibilidad = document.getElementById("seccion-disponibilidad-adulto");
+      const secOtrasOpciones = document.getElementById("seccion-otras-opciones-adulto");
+
+      document.getElementById("btn-ver-disponibilidad").addEventListener("click", () => {
+        secDisponibilidad.hidden = !secDisponibilidad.hidden;
+        if (!secDisponibilidad.hidden) secDisponibilidad.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("btn-ver-otras-opciones").addEventListener("click", () => {
+        secOtrasOpciones.hidden = !secOtrasOpciones.hidden;
+        if (!secOtrasOpciones.hidden) secOtrasOpciones.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("btn-letra-adulto").addEventListener("click", (e) => {
+        const activa = document.documentElement.classList.toggle("letra-grande");
+        e.target.textContent = activa ? "🔍 Letra tamaño normal" : "🔍 Aumentar tamaño de letra";
+      });
+
+      // Trabajador
+      const cajaReservaTrabajador = document.getElementById("caja-reserva-trabajador");
+      const spanEspacioTrabajador = document.getElementById("trabajador-espacio-elegido");
+      const exitoTrabajador = document.getElementById("exito-trabajador");
+
+      document.querySelectorAll(".btn-reservar-trabajador").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          spanEspacioTrabajador.textContent = btn.dataset.espacio;
+          cajaReservaTrabajador.hidden = false;
+          exitoTrabajador.hidden = true;
+          cajaReservaTrabajador.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("trabajador-nombre").focus();
+        });
+      });
+
+      document.getElementById("form-trabajador").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById("trabajador-nombre").value.trim();
+        const dni = document.getElementById("trabajador-dni").value.trim();
+        const espacio = spanEspacioTrabajador.textContent;
+        if (dni.length !== 8 || isNaN(dni)) {
+          alert("Por favor ingrese un DNI válido de 8 dígitos.");
+          return;
+        }
+        exitoTrabajador.innerHTML = `✅ ¡Reserva Exitosa!<br>Titular: ${nombre} (DNI: ${dni})<br>Lugar: ${espacio}`;
+        exitoTrabajador.hidden = false;
+        e.target.reset();
+      });
+
+      const secAreasSociales = document.getElementById("seccion-areas-sociales");
+      const secOtrasUbicaciones = document.getElementById("seccion-otras-ubicaciones");
+
+      document.getElementById("btn-mas-areas-sociales").addEventListener("click", () => {
+        secAreasSociales.hidden = !secAreasSociales.hidden;
+        if (!secAreasSociales.hidden) secAreasSociales.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("btn-otras-ubicaciones").addEventListener("click", () => {
+        secOtrasUbicaciones.hidden = !secOtrasUbicaciones.hidden;
+        if (!secOtrasUbicaciones.hidden) secOtrasUbicaciones.scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Familia
+      const formContenedorFamilia = document.getElementById("form-contenedor-familia");
+      const inputFamiliaFecha = document.getElementById("familia-fecha");
+      const hoy = new Date().toISOString().split("T")[0];
+      inputFamiliaFecha.setAttribute("min", hoy);
+      inputFamiliaFecha.value = hoy;
+
+      document.getElementById("btn-elegir-lugar-familia").addEventListener("click", () => {
+        formContenedorFamilia.hidden = false;
+        formContenedorFamilia.scrollIntoView({ behavior: "smooth" });
+        document.getElementById("familia-cantidad").focus();
+      });
+
+      const exitoFamilia = document.getElementById("exito-familia");
+      document.getElementById("form-familia").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const lugar = document.getElementById("familia-lugar").value;
+        const cantidad = parseInt(document.getElementById("familia-cantidad").value, 10);
+        const fecha = inputFamiliaFecha.value;
+        if (cantidad < 1 || cantidad > 10) {
+          alert("La cantidad máxima permitida es de 10 personas.");
+          return;
+        }
+        exitoFamilia.innerHTML = `✅ ¡Reserva Exitosa!<br>Área: ${lugar}<br>Grupo: ${cantidad} personas<br>Fecha: ${fecha}`;
+        exitoFamilia.hidden = false;
+      });
+    });
+  </script>
+</body>
+</html>
